@@ -17,7 +17,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await props.params;
   const product = await getProductBySlug(params.slug);
-  if (!product) return { title: "Product not found" };
+  // Drafts and archived products must not leak their name or picture through the page title.
+  if (!product || product.status !== "ACTIVE") return { title: "Product not found" };
   return {
     title: product.seoTitle || product.name,
     description: product.seoDescription || product.shortDescription || undefined,

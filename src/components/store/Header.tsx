@@ -28,6 +28,7 @@ export default function Header({
   social?: { facebookUrl?: string; instagramUrl?: string; linkedinUrl?: string; whatsappNumber?: string };
 }) {
   const displayName = storeName || STORE_NAME;
+  const hasSocial = Boolean(social?.facebookUrl || social?.instagramUrl || social?.linkedinUrl || social?.whatsappNumber);
   const router = useRouter();
   const pathname = usePathname();
   const { user, setUser, logout } = useSession();
@@ -79,20 +80,27 @@ export default function Header({
   };
 
   const NAV = [
-    { href: "/shop?category=whole-dates", label: "Dates" },
+    { href: "/shop", label: "Dates" },
     { href: "/shop?category=gift-boxes", label: "Gift Boxes" },
     { href: "/shop?category=processed-dates", label: "Date Essentials" },
     { href: "/varieties", label: "Varieties" },
-    { href: "/house", label: "Our Story" },
+    { href: "/about", label: "About Us" },
     { href: "/buyers", label: "Bulk Orders" },
+    { href: "/international-export", label: "Export" },
     { href: "/track-order", label: "Track Order" },
   ];
 
   return (
     <header className="sticky top-0 z-40">
-      {announcement ? (
-        <div className="bg-brand px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-paper/90">
-          {announcement}
+      {/* Top strip: announcement in the middle, social icons on the right from tablet up.
+          The icons live here because the menu row has no room for them beside eight links. */}
+      {announcement || hasSocial ? (
+        <div className={cn("bg-brand text-[10px] font-semibold uppercase tracking-[0.22em] text-paper/90", !announcement && "hidden md:block")}>
+          <div className="container-x py-2 text-center md:flex md:items-center md:justify-between md:gap-4 md:py-1 md:text-left lg:grid lg:grid-cols-[1fr_auto_1fr] lg:text-center">
+            <span className="hidden lg:block" />
+            <p>{announcement}</p>
+            <SocialLinks {...social} tone="light" compact className="hidden shrink-0 md:flex lg:justify-self-end" />
+          </div>
         </div>
       ) : null}
 
@@ -109,9 +117,10 @@ export default function Header({
           </div>
 
           {/* center nav */}
-          <nav className="hidden items-center gap-7 lg:flex">
+          {/* Eight links only fit on one line at 1280px with this gap and tracking. */}
+          <nav className="hidden items-center gap-5 lg:flex">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="nav-link">
+              <Link key={n.href} href={n.href} className="nav-link tracking-[0.12em]">
                 {n.label}
               </Link>
             ))}
@@ -119,7 +128,6 @@ export default function Header({
 
           {/* right icons */}
           <div className="flex items-center gap-4 sm:gap-5">
-            <SocialLinks {...social} className="mr-1 hidden md:flex" />
             <button onClick={() => setSearchOpen((v) => !v)} aria-label="Search">
               <IconSearch className="h-5 w-5" />
             </button>

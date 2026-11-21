@@ -11,12 +11,90 @@ export const site = {
   whatsapp: "923710300085",
   locality: "Khairpur Mirs",
   region: "Sindh, Pakistan",
-  address: "Khairpur Mirs, Sindh, Pakistan",
+  address: "International Grain and Dates Market, Khairpur, Sindh, Pakistan",
   coordinates: "27.53° N, 68.76° E",
 } as const;
 
+export const EXPORT_PATH = "/international-export";
+export const EXPORT_QUOTE_HREF = `${EXPORT_PATH}#inquiry`;
+
+/**
+ * Homepage hero wording until someone saves the Hero Section in
+ * Admin → Homepage Builder. `tagline` is one line per row, shown under the heading.
+ */
+export const heroDefaults = {
+  eyebrow: "Khairpur Mirs · Sindh",
+  title: "Premium khajoor,\npacked at the source.",
+  tagline: "Khairpur Aseel Dates\nPremium Quality | Global Supply | International Export\nFrom Khairpur, Pakistan to the World",
+  subtitle: "Aseel and selected dates, hand sorted by variety and grade, then delivered across Pakistan.",
+  buttonText: "Shop dates",
+  buttonLink: "/shop",
+  button2Text: "Request a Wholesale Quote",
+  button2Link: EXPORT_QUOTE_HREF,
+} as const;
+
+export const company = {
+  tagline: "Premium Quality | Global Supply | International Export",
+  reach: "From Khairpur, Pakistan to the World.",
+  headline: "Rooted in Khairpur. Connecting Pakistani Dates to the World.",
+  location: "International Grain and Dates Market, Khairpur, Sindh, Pakistan",
+  activities: "Retail | Wholesale | International Export",
+  exportOrigin: "Pakistan",
+  intro: [
+    "Khairpur Dates House is a Pakistan-based dates trading and supply business located in the International Grain and Dates Market, Khairpur, Sindh, Pakistan.",
+    "Our business is built around the rich date-growing heritage of Khairpur. We work with local farmers and trusted suppliers to source a variety of Pakistani dates for domestic and international markets.",
+    "With our own retail shop and local sourcing network, we serve customers looking for quality dates, while also welcoming wholesale buyers, importers and distributors from around the world.",
+  ],
+  approach:
+    "We focus on product selection, reliable sourcing, customer requirements and suitable packaging solutions. Our aim is to build lasting relationships with customers and business partners through professional service and dependable supply.",
+  mission: "To connect the quality and diversity of Pakistani dates with customers in local and international markets.",
+  vision: "To develop Khairpur Dates House into a recognized Pakistani dates brand serving customers and business partners worldwide.",
+  whatWeDo: [
+    "At Khairpur Dates House, we are involved in the sourcing, supply and trading of quality Pakistani dates.",
+    "With our own date orchards, retail shop and connections with local farmers and trusted suppliers, we bring together different varieties of dates from the Khairpur region.",
+    "We serve customers across Pakistan through local retail sales and wholesale supply, while expanding our business towards international markets.",
+  ],
+  whatWeDoClosing: "Khairpur Dates House – From Our Orchards in Khairpur to Markets Around the World.",
+} as const;
+
+export const businessActivities = [
+  { title: "Our Own Date Orchards", body: "Growing and managing our own date gardens." },
+  { title: "Retail Sales", body: "Serving customers through our own shop in the International Grain and Dates Market, Khairpur." },
+  { title: "Local Supply", body: "Supplying dates to customers across Pakistan." },
+  { title: "Farmer & Supplier Network", body: "Sourcing dates from local farmers and trusted suppliers." },
+  { title: "Wholesale Supply", body: "Providing dates for bulk buyers." },
+  { title: "International Export", body: "Serving international importers, wholesalers and distributors." },
+] as const;
+
+export const productRange = [
+  "Premium Aseel Dates",
+  "Aseel Pitted & Unpitted Dates",
+  "Yellow Dry Dates",
+  "Brown Dry Dates",
+  "Begum Jangi Dates",
+  "Industrial Dates",
+  "Chopped & Diced Dates",
+] as const;
+
+/** "Required Dates Variety" on the export inquiry form. */
+export const exportVarieties = [
+  "Aseel Dates",
+  "Aseel Pitted Dates",
+  "Aseel Unpitted Dates",
+  "Yellow Dry Dates",
+  "Brown Dry Dates",
+  "Begum Jangi Dates",
+  "Aseel Dates GAQ",
+  "Aseel Dates FAQ",
+  "Aseel Dates Industrial",
+  "Chopped / Diced Dates",
+] as const;
+
+/** "Required Quantity (MT)" on the export inquiry form. "Other (Specify)" is added by the form. */
+export const exportQuantities = ["1 MT", "5 MT", "10 MT", "15 MT", "20 MT", "25 MT", "30 MT"] as const;
+
 export const nav = [
-  { href: "/house", label: "The House" },
+  { href: "/about", label: "About Us" },
   { href: "/varieties", label: "Varieties" },
   { href: "/catalog", label: "Catalog" },
   { href: "/buyers", label: "For Buyers" },

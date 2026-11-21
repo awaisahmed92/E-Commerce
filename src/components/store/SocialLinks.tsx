@@ -43,6 +43,7 @@ export function SocialLinks({
   linkedinUrl,
   whatsappNumber,
   tone = "dark",
+  compact = false,
   className = "",
 }: {
   facebookUrl?: string;
@@ -50,6 +51,8 @@ export function SocialLinks({
   linkedinUrl?: string;
   whatsappNumber?: string;
   tone?: "light" | "dark";
+  /** Small icons without a border, for the strip above the header. */
+  compact?: boolean;
   className?: string;
 }) {
   const whatsapp = whatsappNumber?.replace(/[^0-9]/g, "");
@@ -61,12 +64,14 @@ export function SocialLinks({
 
   if (!links.length) return null;
 
-  const button = tone === "light"
+  const bordered = tone === "light"
     ? "border-paper/25 text-paper hover:border-paper hover:bg-paper hover:text-brand"
     : "border-night/15 text-night hover:border-brand hover:bg-brand hover:text-paper";
+  const plain = tone === "light" ? "text-paper/75 hover:text-paper" : "text-night/70 hover:text-brand";
+  const button = compact ? `h-6 w-6 ${plain}` : `h-9 w-9 border ${bordered}`;
 
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <div className={`flex items-center ${compact ? "gap-1.5" : "flex-wrap gap-2"} ${className}`}>
       {links.map((link) => (
         <a
           key={link.label}
@@ -75,7 +80,7 @@ export function SocialLinks({
           rel="noopener noreferrer"
           aria-label={link.label}
           title={link.label}
-          className={`grid h-9 w-9 place-items-center border transition-colors ${button}`}
+          className={`grid place-items-center transition-colors ${button}`}
         >
           {link.icon}
         </a>

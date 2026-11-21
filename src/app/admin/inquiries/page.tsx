@@ -15,7 +15,7 @@ function parseNote(message: string) {
   const fields: Record<string, string> = {};
   const body: string[] = [];
   for (const line of message.split("\n")) {
-    const match = line.match(/^(Email|Phone|Company|Product|Need): (.*)$/);
+    const match = line.match(/^(Email|Phone|Company|Product|Quantity|Need): (.*)$/);
     if (match && body.length === 0) fields[match[1].toLowerCase()] = match[2];
     else body.push(line);
   }
@@ -24,6 +24,7 @@ function parseNote(message: string) {
     phone: fields.phone || "",
     company: fields.company || "",
     product: fields.product || "",
+    quantity: fields.quantity || "",
     need: fields.need || "",
     message: body.join("\n").trim(),
   };
@@ -135,6 +136,12 @@ export default async function AdminInquiriesPage(props: { searchParams: Promise<
                   <dt className="admin-label">Need</dt>
                   <dd>{[note.need, note.product].filter(Boolean).join(" · ") || "—"}</dd>
                 </div>
+                {note.quantity ? (
+                  <div>
+                    <dt className="admin-label">Quantity</dt>
+                    <dd>{note.quantity}</dd>
+                  </div>
+                ) : null}
               </dl>
               {note.message ? <p className="mt-4 whitespace-pre-wrap border-t border-line pt-4 text-sm leading-6">{note.message}</p> : null}
             </article>

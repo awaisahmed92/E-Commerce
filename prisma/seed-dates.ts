@@ -375,12 +375,13 @@ async function seedStoreConfiguration() {
     storeName: "Khairpur Dates House",
     storeEmail: "farhad@khairpurdateshouse.com",
     storePhone: "0371 0300085",
-    storeAddress: "Khairpur Mirs, Sindh, Pakistan",
+    storeAddress: "International Grain and Dates Market, Khairpur, Sindh, Pakistan",
     currency: "Rs.",
     taxRatePercent: "0",
     announcement: "Premium dates from Khairpur — nationwide delivery across Pakistan",
-    instagramUrl: "",
-    facebookUrl: "",
+    instagramUrl: "https://www.instagram.com/khairpur_dateshouse",
+    facebookUrl: "https://www.facebook.com/khairpurdateshouse",
+    linkedinUrl: "https://www.linkedin.com/company/khairpur-dates-house/",
     whatsappNumber: "923710300085",
   };
   for (const [key, value] of Object.entries(settings)) {

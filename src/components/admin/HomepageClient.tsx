@@ -4,6 +4,7 @@ import { useState } from "react";
 import ImagePicker from "./ImagePicker";
 import { Spinner } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
+import { heroDefaults } from "@/lib/content";
 
 const SECTION_TYPES = [
   ["HERO", "Hero Section"],
@@ -60,6 +61,7 @@ export default function HomepageClient({
       categoryIds: editing.cfg.categoryIds ?? [],
       maxItems: Number(editing.cfg.maxItems) || 8,
       eyebrow: editing.cfg.eyebrow || "",
+      tagline: editing.cfg.tagline || "",
       button2Text: editing.cfg.button2Text || "",
       button2Link: editing.cfg.button2Link || "",
       heroReady: editing.type === "HERO" ? true : Boolean(editing.cfg.heroReady),
@@ -102,21 +104,24 @@ export default function HomepageClient({
     if (section.type === "HERO" && !cfg.heroReady) {
       setEditing({
         ...section,
-        title: "Premium khajoor,\npacked at the source.",
-        subtitle: "Aseel and selected dates, hand sorted by variety and grade, then delivered across Pakistan.",
-        buttonText: "Shop dates",
-        buttonLink: "/shop",
+        title: heroDefaults.title,
+        subtitle: heroDefaults.subtitle,
+        buttonText: heroDefaults.buttonText,
+        buttonLink: heroDefaults.buttonLink,
         cfg: {
           ...cfg,
-          eyebrow: "Khairpur Mirs · Sindh",
-          button2Text: "Wholesale inquiry",
-          button2Link: "/buyers",
+          eyebrow: heroDefaults.eyebrow,
+          tagline: heroDefaults.tagline,
+          button2Text: heroDefaults.button2Text,
+          button2Link: heroDefaults.button2Link,
           slides: [],
         },
       });
       return;
     }
-    setEditing({ ...section, cfg: { ...cfg, slides: cfg.slides ?? [] } });
+    // A hero saved before the tagline existed shows the default lines, as the homepage does.
+    const tagline = section.type === "HERO" ? cfg.tagline ?? heroDefaults.tagline : cfg.tagline ?? "";
+    setEditing({ ...section, cfg: { ...cfg, tagline, slides: cfg.slides ?? [] } });
   };
 
   const patchSlide = (index: number, patch: Record<string, string>) => {
@@ -194,6 +199,13 @@ export default function HomepageClient({
                   <input className="admin-input" value={editing.title ?? ""} onChange={(e) => setEditing({ ...editing, title: e.target.value })} />
                 )}
               </div>
+              {editing.type === "HERO" && (
+                <div>
+                  <label className="admin-label">Lines under the heading</label>
+                  <textarea className="admin-input min-h-[88px]" value={editing.cfg.tagline ?? ""} onChange={(e) => setEditing({ ...editing, cfg: { ...editing.cfg, tagline: e.target.value } })} placeholder={heroDefaults.tagline} />
+                  <p className="mt-1 text-xs text-ink/50">One line per row. The first line is shown larger. Leave empty to hide them.</p>
+                </div>
+              )}
               <div><label className="admin-label">Subheading</label><textarea className="admin-input min-h-[72px]" value={editing.subtitle ?? ""} onChange={(e) => setEditing({ ...editing, subtitle: e.target.value })} /></div>
               <div className="grid grid-cols-2 gap-4">
                 <div><label className="admin-label">Button Text</label><input className="admin-input" value={editing.buttonText ?? ""} onChange={(e) => setEditing({ ...editing, buttonText: e.target.value })} /></div>
@@ -203,11 +215,11 @@ export default function HomepageClient({
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="admin-label">Second button text</label>
-                    <input className="admin-input" value={editing.cfg.button2Text ?? ""} onChange={(e) => setEditing({ ...editing, cfg: { ...editing.cfg, button2Text: e.target.value } })} placeholder="Wholesale inquiry" />
+                    <input className="admin-input" value={editing.cfg.button2Text ?? ""} onChange={(e) => setEditing({ ...editing, cfg: { ...editing.cfg, button2Text: e.target.value } })} placeholder={heroDefaults.button2Text} />
                   </div>
                   <div>
                     <label className="admin-label">Second button link</label>
-                    <input className="admin-input" value={editing.cfg.button2Link ?? ""} onChange={(e) => setEditing({ ...editing, cfg: { ...editing.cfg, button2Link: e.target.value } })} placeholder="/buyers" />
+                    <input className="admin-input" value={editing.cfg.button2Link ?? ""} onChange={(e) => setEditing({ ...editing, cfg: { ...editing.cfg, button2Link: e.target.value } })} placeholder={heroDefaults.button2Link} />
                   </div>
                 </div>
               )}

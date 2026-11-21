@@ -3,6 +3,7 @@ import NewsletterForm from "./NewsletterForm";
 import { IconShield, IconTruck, IconRefresh } from "@/components/ui/icons";
 import { BrandLogo } from "@/components/brand-logo";
 import { SocialLinks } from "@/components/store/SocialLinks";
+import { site } from "@/lib/content";
 import { STORE_NAME } from "@/lib/utils";
 
 export default function Footer({ settings }: { settings: Record<string, string> }) {
@@ -55,9 +56,10 @@ export default function Footer({ settings }: { settings: Record<string, string> 
             <h2 className="font-display text-2xl text-paper">Quick links</h2>
             <ul className="mt-6 space-y-3 text-sm text-paper/65">
               <li><Link href="/shop" className="hover:text-paper">Shop all dates</Link></li>
-              <li><Link href="/house" className="hover:text-paper">Our story</Link></li>
+              <li><Link href="/about" className="hover:text-paper">About us</Link></li>
               <li><Link href="/quality" className="hover:text-paper">Quality & grades</Link></li>
               <li><Link href="/buyers" className="hover:text-paper">Bulk orders</Link></li>
+              <li><Link href="/international-export" className="hover:text-paper">International export</Link></li>
               <li><Link href="/contact" className="hover:text-paper">Contact us</Link></li>
             </ul>
           </div>
@@ -76,7 +78,7 @@ export default function Footer({ settings }: { settings: Record<string, string> 
           <div>
             <h2 className="font-display text-2xl text-paper">Contact the house</h2>
             <div className="mt-6 space-y-4 text-sm leading-6 text-paper/65">
-              <p>{settings.storeAddress || "Khairpur Mirs, Sindh, Pakistan"}</p>
+              <p>{settings.storeAddress || site.address}</p>
               {settings.storeEmail && <a href={`mailto:${settings.storeEmail}`} className="block hover:text-paper">{settings.storeEmail}</a>}
               {settings.storePhone && <a href={`tel:${settings.storePhone}`} className="block hover:text-paper">{settings.storePhone}</a>}
             </div>

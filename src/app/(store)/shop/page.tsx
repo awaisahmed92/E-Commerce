@@ -27,7 +27,7 @@ export default async function ShopPage(props: { searchParams: Promise<Record<str
       isNew: searchParams.isNew === "1",
       sort: (searchParams.sort as any) || "newest",
       page: searchParams.page ? Number(searchParams.page) : 1,
-      limit: 12,
+      limit: 24,
     }),
     bannersForPosition("CATEGORY_PAGE"),
   ]);

@@ -167,7 +167,6 @@ export async function listProducts(filters: ProductFilters) {
       { OR: [{ stock: { gt: 0 } }, { variants: { some: { stock: { gt: 0 }, isActive: true } } }, { allowBackorder: true }] },
     ];
   }
-  if (bestSelling) where.OR = [...(where.OR || [])];
 
   const promos = await getActivePromotions();
 
@@ -204,7 +203,8 @@ export async function listProducts(filters: ProductFilters) {
     prisma.product.findMany({
       where,
       include: cardInclude,
-      orderBy: bestSelling ? { soldCount: "desc" } : orderBy,
+      // Best sellers: products ticked "best seller" in admin first, then by units sold.
+      orderBy: bestSelling ? [{ isBestSeller: "desc" }, { soldCount: "desc" }, { createdAt: "desc" }] : orderBy,
       skip: (page - 1) * limit,
       take: limit,
     }),

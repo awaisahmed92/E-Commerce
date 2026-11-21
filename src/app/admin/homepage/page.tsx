@@ -2,6 +2,7 @@ import { requireAuth } from "@/lib/auth-helpers";
 import { listSections } from "@/services/cms.service";
 import prisma from "@/lib/db";
 import HomepageClient from "@/components/admin/HomepageClient";
+import { heroDefaults } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -12,14 +13,15 @@ export default async function AdminHomepagePage() {
     await prisma.homepageSection.create({
       data: {
         type: "HERO",
-        title: "Premium khajoor,\npacked at the source.",
-        subtitle: "Aseel and selected dates, hand sorted by variety and grade, then delivered across Pakistan.",
-        buttonText: "Shop dates",
-        buttonLink: "/shop",
+        title: heroDefaults.title,
+        subtitle: heroDefaults.subtitle,
+        buttonText: heroDefaults.buttonText,
+        buttonLink: heroDefaults.buttonLink,
         configJson: JSON.stringify({
-          eyebrow: "Khairpur Mirs · Sindh",
-          button2Text: "Wholesale inquiry",
-          button2Link: "/buyers",
+          eyebrow: heroDefaults.eyebrow,
+          tagline: heroDefaults.tagline,
+          button2Text: heroDefaults.button2Text,
+          button2Link: heroDefaults.button2Link,
           slides: [],
           heroReady: false,
         }),

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/store/ContactForm";
+import { EXPORT_QUOTE_HREF } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Bulk & Business Orders",
@@ -41,6 +42,16 @@ export default function BuyersPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="container-x">
+        <div className="flex flex-col justify-between gap-6 bg-brand px-7 py-8 text-paper sm:flex-row sm:items-center sm:px-10">
+          <div>
+            <h2 className="font-display text-3xl">International – B2B Export</h2>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-paper/65">Wholesale Supply | Bulk Orders</p>
+          </div>
+          <Link href={EXPORT_QUOTE_HREF} className="btn shrink-0 bg-amber text-white hover:bg-clay">Request a Wholesale Quote</Link>
         </div>
       </section>
 

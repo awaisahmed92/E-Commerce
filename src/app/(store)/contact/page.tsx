@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/store/ContactForm";
 import { IconArrowRight } from "@/components/ui/icons";
+import { site } from "@/lib/content";
 import { getAllSettings } from "@/services/settings.service";
 
 export const metadata = { title: "Contact Us" };
@@ -75,7 +76,7 @@ export default async function ContactPage() {
           <div className="p-7 sm:p-8">
             <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-clay">Find us</p>
             <h2 className="mt-3 font-display text-3xl">The date house</h2>
-            <p className="mt-4 text-sm leading-6 text-night/60">{settings.storeAddress || "Khairpur Mirs, Sindh, Pakistan"}</p>
+            <p className="mt-4 text-sm leading-6 text-night/60">{settings.storeAddress || site.address}</p>
           </div>
         </div>
       </section>

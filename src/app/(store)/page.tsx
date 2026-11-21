@@ -4,25 +4,18 @@ import NewsletterForm from "@/components/store/NewsletterForm";
 import HeroSlider, { type HeroCopy, type HeroSlide } from "@/components/store/HeroSlider";
 import { listProducts } from "@/services/product.service";
 import prisma from "@/lib/db";
-import { varieties } from "@/lib/content";
+import { EXPORT_QUOTE_HREF, heroDefaults, varieties } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
 const benefits = ["Naturally sweet", "Hand sorted", "Grades kept apart", "From Khairpur"];
 
-const DEFAULT_HERO: HeroCopy = {
-  eyebrow: "Khairpur Mirs · Sindh",
-  title: "Premium khajoor,\npacked at the source.",
-  subtitle: "Aseel and selected dates, hand sorted by variety and grade, then delivered across Pakistan.",
-  buttonText: "Shop dates",
-  buttonLink: "/shop",
-  button2Text: "Wholesale inquiry",
-  button2Link: "/buyers",
-};
+const DEFAULT_HERO: HeroCopy = { ...heroDefaults };
 
 export default async function HomePage() {
-  const [featured, bestSellers, heroSection] = await Promise.all([
-    listProducts({ isFeatured: true, limit: 8 }),
+  const [allProducts, bestSellers, heroSection] = await Promise.all([
+    // Every active product, not only the ones marked featured.
+    listProducts({ limit: 60 }),
     listProducts({ bestSelling: true, limit: 4 }),
     prisma.homepageSection.findFirst({ where: { type: "HERO", isActive: true }, orderBy: { displayOrder: "asc" } }),
   ]);
@@ -37,6 +30,8 @@ export default async function HomePage() {
     ? {
         eyebrow: saved.eyebrow ?? DEFAULT_HERO.eyebrow,
         title: heroSection?.title || DEFAULT_HERO.title,
+        // A hero saved before this line existed has no tagline yet, so it gets the default.
+        tagline: saved.tagline ?? DEFAULT_HERO.tagline,
         subtitle: heroSection?.subtitle || DEFAULT_HERO.subtitle,
         buttonText: heroSection?.buttonText || DEFAULT_HERO.buttonText,
         buttonLink: heroSection?.buttonLink || DEFAULT_HERO.buttonLink,
@@ -62,6 +57,21 @@ export default async function HomePage() {
   return (
     <div className="fade-in">
       <HeroSlider slides={slides} copy={copy} />
+
+      <section className="container-x py-10 sm:py-14" aria-label="Where would you like to buy">
+        <div className="grid gap-4 md:grid-cols-2">
+          <article className="flex flex-col border border-night/10 bg-white p-8 sm:p-10">
+            <h2 className="font-display text-3xl sm:text-4xl">Pakistan – Online Store</h2>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-night/60">Retail Orders | Local Delivery</p>
+            <Link href="/shop" className="btn-primary mt-8 w-fit">Shop Now</Link>
+          </article>
+          <article className="flex flex-col bg-brand p-8 text-paper sm:p-10">
+            <h2 className="font-display text-3xl sm:text-4xl">International – B2B Export</h2>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-paper/65">Wholesale Supply | Bulk Orders</p>
+            <Link href={EXPORT_QUOTE_HREF} className="btn mt-8 w-fit bg-amber text-white hover:bg-clay">Request a Wholesale Quote</Link>
+          </article>
+        </div>
+      </section>
 
       <section className="border-b border-night/10 bg-off">
         <ul className="container-x grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
@@ -92,17 +102,17 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {featured.items.length > 0 && (
+      {allProducts.items.length > 0 && (
         <section className="bg-white py-16 sm:py-24">
           <div className="container-x">
             <div className="mb-9 flex items-end justify-between">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-leaf">Packed for your table</p>
-                <h2 className="mt-2 font-display text-4xl sm:text-5xl">Featured dates</h2>
+                <h2 className="mt-2 font-display text-4xl sm:text-5xl">Our dates</h2>
               </div>
               <Link href="/shop" className="border-b border-night/30 pb-1 text-sm">Shop all</Link>
             </div>
-            <ProductGrid products={featured.items} />
+            <ProductGrid products={allProducts.items} />
           </div>
         </section>
       )}
