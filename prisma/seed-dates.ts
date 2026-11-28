@@ -375,7 +375,7 @@ async function seedStoreConfiguration() {
     storeName: "Khairpur Dates House",
     storeEmail: "farhad@khairpurdateshouse.com",
     storePhone: "0371 0300085",
-    storeAddress: "International Grain and Dates Market, Khairpur, Sindh, Pakistan",
+    storeAddress: "International Grain and Dates Market, Khairpur Mirs (66020), Sindh – Pakistan",
     currency: "Rs.",
     taxRatePercent: "0",
     announcement: "Premium dates from Khairpur — nationwide delivery across Pakistan",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import ExportInquiryForm from "@/components/store/ExportInquiryForm";
-import { company, productRange, site } from "@/lib/content";
+import { company, facilities, productRange, site } from "@/lib/content";
 import { getAllSettings } from "@/services/settings.service";
 
 export const metadata: Metadata = {
@@ -64,10 +64,9 @@ export default async function InternationalExportPage() {
           <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-clay">Our products include</p>
           <h2 className="mt-3 font-display text-4xl sm:text-5xl">Our Product Range</h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {productRange.map((product, index) => (
-              <li key={product} className="border border-night/10 bg-paper p-6">
-                <span className="font-mono text-[10px] tracking-[0.2em] text-clay">{String(index + 1).padStart(2, "0")}</span>
-                <p className="mt-4 font-display text-2xl leading-snug">{product}</p>
+            {productRange.map((product) => (
+              <li key={product} className="border border-night/10 bg-paper p-6 font-display text-2xl leading-snug">
+                {product}
               </li>
             ))}
           </ul>
@@ -108,6 +107,27 @@ export default async function InternationalExportPage() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section className="bg-sand/65 py-16 sm:py-24">
+        <div className="container-x">
+          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-clay">Ready to ship · Packed in Khairpur</p>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Our Facilities</h2>
+          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+            {facilities.map((facility, index) => (
+              <li key={facility.title} className="bg-paper p-6 sm:p-8">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-clay">{String(index + 7).padStart(2, "0")}</span>
+                <p className="mt-5 font-display text-2xl sm:text-3xl">{facility.title}</p>
+                <p className="mt-3 text-sm leading-6 text-night/60">{facility.body}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 border border-night/10 bg-paper p-6 sm:p-8">
+            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-clay">05 Export packaging</p>
+            <h3 className="mt-3 font-display text-3xl">Export Packaging</h3>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-night/68">{company.exportPackaging}</p>
+          </div>
         </div>
       </section>
 

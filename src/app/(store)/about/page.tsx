@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { businessActivities, company, EXPORT_PATH, processSteps, productRange } from "@/lib/content";
+import { businessActivities, company, EXPORT_PATH, facilities, processSteps, productRange } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Khairpur Dates House is a Pakistan-based dates trading and supply business in the International Grain and Dates Market, Khairpur, Sindh.",
+    "Khairpur Dates House is a Pakistan-based dates trading and supply business in the International Grain and Dates Market, Khairpur Mirs (66020), Sindh.",
 };
 
 export default function AboutPage() {
@@ -81,6 +81,17 @@ export default function AboutPage() {
                 <span className="font-mono text-[10px] tracking-[0.2em] text-clay">{String(index + 1).padStart(2, "0")}</span>
                 <p className="mt-5 font-display text-2xl">{activity.title}</p>
                 <p className="mt-3 text-sm leading-6 text-night/60">{activity.body}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-16 font-display text-3xl">Our Facilities</h3>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2">
+            {facilities.map((facility, index) => (
+              <li key={facility.title} className="bg-paper p-6 sm:p-8">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-clay">{String(index + 7).padStart(2, "0")}</span>
+                <p className="mt-5 font-display text-2xl sm:text-3xl">{facility.title}</p>
+                <p className="mt-3 text-sm leading-6 text-night/60">{facility.body}</p>
               </li>
             ))}
           </ul>

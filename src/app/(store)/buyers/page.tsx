@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/store/ContactForm";
-import { EXPORT_QUOTE_HREF } from "@/lib/content";
+import { company, EXPORT_QUOTE_HREF } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Bulk & Business Orders",
@@ -12,7 +12,11 @@ export const metadata: Metadata = {
 const programs = [
   { title: "Retail cartons", body: "Whole and pitted dates in repeatable consumer packs.", image: "/images/film-boxes.jpg" },
   { title: "Corporate gifting", body: "Presentation boxes for Ramadan, events and teams.", image: "/images/gift-still.jpg" },
-  { title: "Food ingredients", body: "Pitted fruit, chopped dates and paste for production.", image: "/images/film-bowls.jpg" },
+  {
+    title: "Pitted, Chopped & Date Paste — Made to Order",
+    body: "In addition to whole Aseel dates, we supply Pitted Dates, Chopped Dates, and Date Paste processed in Khairpur to meet your exact moisture, size, and packaging specifications. Contact us for custom orders and samples.",
+    image: "/images/film-bowls.jpg",
+  },
 ];
 
 const steps = [
@@ -73,6 +77,16 @@ export default function BuyersPage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="border-y border-night/10 bg-sand/55 py-14 sm:py-16">
+        <div className="container-x grid gap-8 lg:grid-cols-[.55fr_1.45fr] lg:items-start">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-clay">05 Export packaging</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">Export Packaging</h2>
+          </div>
+          <p className="max-w-3xl text-base leading-8 text-night/68">{company.exportPackaging}</p>
         </div>
       </section>
 

@@ -11,7 +11,7 @@ export const site = {
   whatsapp: "923710300085",
   locality: "Khairpur Mirs",
   region: "Sindh, Pakistan",
-  address: "International Grain and Dates Market, Khairpur, Sindh, Pakistan",
+  address: "International Grain and Dates Market, Khairpur Mirs (66020), Sindh – Pakistan",
   coordinates: "27.53° N, 68.76° E",
 } as const;
 
@@ -37,11 +37,12 @@ export const company = {
   tagline: "Premium Quality | Global Supply | International Export",
   reach: "From Khairpur, Pakistan to the World.",
   headline: "Rooted in Khairpur. Connecting Pakistani Dates to the World.",
-  location: "International Grain and Dates Market, Khairpur, Sindh, Pakistan",
+  location: "International Grain and Dates Market, Khairpur Mirs (66020), Sindh – Pakistan",
   activities: "Retail | Wholesale | International Export",
   exportOrigin: "Pakistan",
   intro: [
-    "Khairpur Dates House is a Pakistan-based dates trading and supply business located in the International Grain and Dates Market, Khairpur, Sindh, Pakistan.",
+    "Built upon the foundation of a family dates enterprise established in 1989, Khairpur Dates House channels over three decades of specialized market expertise into a modern export-ready company serving domestic and international buyers.",
+    "Khairpur Dates House is a Pakistan-based dates trading and supply business located in the International Grain and Dates Market, Khairpur Mirs (66020), Sindh – Pakistan.",
     "Our business is built around the rich date-growing heritage of Khairpur. We work with local farmers and trusted suppliers to source a variety of Pakistani dates for domestic and international markets.",
     "With our own retail shop and local sourcing network, we serve customers looking for quality dates, while also welcoming wholesale buyers, importers and distributors from around the world.",
   ],
@@ -55,25 +56,43 @@ export const company = {
     "We serve customers across Pakistan through local retail sales and wholesale supply, while expanding our business towards international markets.",
   ],
   whatWeDoClosing: "Khairpur Dates House – From Our Orchards in Khairpur to Markets Around the World.",
+  exportPackaging:
+    "We pack our dates in 10 kg and 20 kg food-grade corrugated cartons lined with inner poly film, and 25 kg moisture-resistant bags for dry dates. Customized brand packaging is also available tailored to buyer specifications.",
 } as const;
 
 export const businessActivities = [
   { title: "Our Own Date Orchards", body: "Growing and managing our own date gardens." },
-  { title: "Retail Sales", body: "Serving customers through our own shop in the International Grain and Dates Market, Khairpur." },
+  { title: "Retail Sales", body: "Serving customers through our own shop in the International Grain and Dates Market, Khairpur Mirs." },
   { title: "Local Supply", body: "Supplying dates to customers across Pakistan." },
   { title: "Farmer & Supplier Network", body: "Sourcing dates from local farmers and trusted suppliers." },
   { title: "Wholesale Supply", body: "Providing dates for bulk buyers." },
   { title: "International Export", body: "Serving international importers, wholesalers and distributors." },
 ] as const;
 
+/** Cold storage and packing capability — shown on About Us and International Export. */
+export const facilities = [
+  {
+    title: "Cold Storage & Year-Round Inventory",
+    body: "Temperature-controlled cold storage housing ready-to-ship stock of Organic Dates, Select, GAQ, FAQ, and Industrial grades—preserving peak freshness, moisture balance, and shelf stability for uninterrupted domestic and global export fulfillment.",
+  },
+  {
+    title: "Dedicated Sorting & Packing Facility",
+    body: "Our own dedicated facility in Khairpur for hygienic hand-sorting, strict grading, and export-standard packing.",
+  },
+] as const;
+
 export const productRange = [
-  "Premium Aseel Dates",
+  "Aseel Dates — Organic",
+  "Aseel Dates — Premium Selected",
+  "Aseel Dates — GAQ",
+  "Aseel Dates — FAQ",
   "Aseel Pitted & Unpitted Dates",
+  "Begum Jangi Dates",
   "Yellow Dry Dates",
   "Brown Dry Dates",
-  "Begum Jangi Dates",
-  "Industrial Dates",
   "Chopped & Diced Dates",
+  "Industrial Dates",
+  "Date Paste",
 ] as const;
 
 /** "Required Dates Variety" on the export inquiry form. */
