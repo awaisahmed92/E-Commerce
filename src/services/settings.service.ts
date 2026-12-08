@@ -8,7 +8,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   storeAddress: "International Grain and Dates Market, Khairpur Mirs (66020), Sindh – Pakistan",
   currency: "Rs.",
   taxRatePercent: "0",
-  announcement: "Free shipping on orders above Rs. 5,000",
+  announcement: "Premium Dates from Khairpur — Worldwide Delivery & International Export",
   facebookUrl: "",
   instagramUrl: "",
   linkedinUrl: "",

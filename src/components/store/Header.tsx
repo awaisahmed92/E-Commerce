@@ -92,7 +92,7 @@ export default function Header({
   return (
     <header className="sticky top-0 z-40 bg-white">
       {announcement ? (
-        <div className="bg-peach text-center text-[13px] text-[#54565a]">
+        <div className="bg-[#ffbe9f] text-center text-[13px] text-[#54565a]">
           <p className="container-x py-2">{announcement}</p>
         </div>
       ) : null}
