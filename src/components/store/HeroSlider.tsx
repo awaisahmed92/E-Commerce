@@ -49,7 +49,7 @@ export default function HeroSlider({ slides, copy }: { slides: HeroSlide[]; copy
   const taglines = copy.tagline.split("\n").map((line) => line.trim()).filter(Boolean);
 
   return (
-    <section className="relative min-h-[560px] overflow-hidden bg-brand text-white sm:min-h-[680px]">
+    <section className="relative min-h-[560px] overflow-hidden bg-[#2c211c] text-white sm:min-h-[680px]">
       {count === 0 ? (
         <video
           className="absolute inset-0 h-full w-full object-cover"

@@ -17,7 +17,7 @@ export function BrandLogo({
       <span
         className={cn(
           "grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-t-[1.35rem] rounded-b-lg border",
-          light ? "border-paper/30 bg-paper text-night" : "border-night/15 bg-brand text-paper",
+          light ? "border-paper/30 bg-paper text-night" : "border-transparent bg-crimson text-white",
         )}
       >
         {mark ? (

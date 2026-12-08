@@ -49,7 +49,7 @@ export default function NewsletterForm({ dark = false, variant = "default" }: { 
             variant === "footer" && "rounded-full bg-[#4a4a4a] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#333]",
             variant === "band" && "rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-[#2f3135] hover:bg-white/90",
             variant === "default" && "px-4 text-[11px] font-bold uppercase tracking-[0.18em]",
-            variant === "default" && (dark ? "bg-cream text-ink hover:bg-sand" : "bg-brand text-cream hover:bg-branddark")
+            variant === "default" && (dark ? "bg-cream text-ink hover:bg-sand" : "bg-crimson text-white hover:bg-[#9d1016]")
           )}
         >
           {state.loading ? <Spinner /> : variant === "default" ? "Subscribe" : "subscribe"}

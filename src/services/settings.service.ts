@@ -20,6 +20,17 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   defaultMarginValue: "0",
   themeColor: "#3c2416",
   logoUrl: "",
+  promoPopupEnabled: "true",
+  promoPopupOffer: "first_order",
+  promoPopupPercent: "15",
+  promoPopupHeadline: "Get {percent}% OFF your first order!",
+  promoPopupBody: "Welcome to the house. Leave your email and this saving is ready on your first order.",
+  promoPopupButton: "Sign up",
+  promoPopupDismiss: "No thanks",
+  promoPopupImage: "/images/offer-dates.jpg",
+  promoPopupCoupon: "WELCOME15",
+  promoPopupLink: "/shop",
+  promoPopupCollectEmail: "true",
 };
 
 function cleanSetting(key: string, value: string) {

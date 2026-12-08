@@ -5,6 +5,9 @@ import NavigationLoader from "@/components/store/NavigationLoader";
 import { listCategories } from "@/services/category.service";
 import { getSession } from "@/lib/auth";
 import { getAllSettings } from "@/services/settings.service";
+import { promoPopupFromSettings } from "@/lib/promo-popup";
+import PromoPopup from "@/components/store/PromoPopup";
+import { ensurePopupCoupon } from "@/services/coupon.service";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +17,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
     getSession(),
     getAllSettings(),
   ]);
+  await ensurePopupCoupon(settings).catch(() => undefined);
   return (
     <div className="storefront flex min-h-screen flex-col bg-white">
       <Suspense fallback={null}><NavigationLoader logoUrl={settings.logoUrl} /></Suspense>
@@ -37,6 +41,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />
+      <PromoPopup config={promoPopupFromSettings(settings)} />
     </div>
   );
 }

@@ -20,6 +20,7 @@ const NAV: NavItem[] = [
   { href: "/admin/coupons", label: "Coupons", perm: "coupons.manage", group: "Marketing" },
   { href: "/admin/homepage", label: "Homepage Builder", perm: "cms.manage", group: "Marketing" },
   { href: "/admin/banners", label: "Banners", perm: "cms.manage", group: "Marketing" },
+  { href: "/admin/promo-popup", label: "Offer popup", perm: "settings.manage", group: "Marketing" },
   { href: "/admin/reviews", label: "Reviews", perm: "reviews.manage", group: "Marketing" },
   { href: "/admin/reports", label: "Reports & Analytics", perm: "reports.view", group: "Insights" },
   { href: "/admin/shipping", label: "Shipping", perm: "shipping.manage", group: "Configuration" },

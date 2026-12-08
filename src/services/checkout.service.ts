@@ -65,6 +65,7 @@ export async function placeOrder(raw: unknown) {
       code: input.couponCode,
       subtotal: summary.subtotal,
       userId,
+      email: input.email,
       items: summary.items.map((l) => ({ productId: l.productId, categoryId: catMap.get(l.productId) || "", lineTotal: l.lineTotal })),
     });
     couponDiscount = result.discount;

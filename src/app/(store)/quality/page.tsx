@@ -53,10 +53,9 @@ export default function QualityPage() {
           </p>
         </div>
         <ul className="divide-y divide-night/10 border-y border-night/10">
-          {lotFields.map((field, index) => (
+          {lotFields.map((field) => (
             <li key={field} className="flex items-center justify-between py-4">
               <span className="font-display text-3xl">{field}</span>
-              <span className="font-mono text-[11px] tracking-[0.16em] text-clay">0{index + 1}</span>
             </li>
           ))}
         </ul>

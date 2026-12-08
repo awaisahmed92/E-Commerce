@@ -1,5 +1,6 @@
 import { z } from "zod";
 import prisma from "@/lib/db";
+import { getAllSettings } from "@/services/settings.service";
 
 export const couponInputSchema = z.object({
   code: z.string().min(3).transform((s) => s.toUpperCase().trim()),
@@ -34,9 +35,10 @@ export async function validateCoupon(opts: {
   code: string;
   subtotal: number;
   userId?: string | null;
+  email?: string | null;
   items?: { productId: string; categoryId: string; lineTotal: number }[];
 }): Promise<CouponValidation> {
-  const { code, subtotal, userId, items } = opts;
+  const { code, subtotal, userId, email, items } = opts;
   const coupon = await prisma.coupon.findUnique({ where: { code: code.toUpperCase().trim() } });
   if (!coupon || !coupon.isActive) throw new CouponError("Invalid or inactive coupon code.");
 
@@ -83,7 +85,30 @@ export async function validateCoupon(opts: {
   }
 
   discount = Math.min(discount, subtotal);
+  await assertFirstOrderOffer(coupon.code, userId, email);
   return { code: coupon.code, type: coupon.type, discount, freeShipping, message };
+}
+
+/** Popup offers marked "first order" only apply when this email or account has no earlier order. */
+async function assertFirstOrderOffer(code: string, userId?: string | null, email?: string | null) {
+  const settings = await getAllSettings();
+  if (settings.promoPopupOffer !== "first_order") return;
+  const linked = (settings.promoPopupCoupon || "").trim().toUpperCase();
+  if (!linked || linked !== code.toUpperCase()) return;
+
+  const emailNorm = email?.trim().toLowerCase();
+  if (!userId && !emailNorm) return;
+
+  const prior = await prisma.order.count({
+    where: {
+      status: { notIn: ["CANCELLED", "REFUNDED", "RETURNED"] },
+      OR: [
+        ...(userId ? [{ userId }] : []),
+        ...(emailNorm ? [{ email: { equals: emailNorm, mode: "insensitive" as const } }] : []),
+      ],
+    },
+  });
+  if (prior > 0) throw new CouponError("This offer is only for your first order.");
 }
 
 /**
@@ -116,6 +141,27 @@ export async function recordCouponUsage(code: string, userId: string | null, ord
 }
 
 // ── Admin CRUD ──
+
+/** Creates the popup coupon once, so the welcome offer works before anyone opens the admin screen. */
+export async function ensurePopupCoupon(settings: Record<string, string>) {
+  if (settings.promoPopupEnabled !== "true") return;
+  const code = (settings.promoPopupCoupon || "").trim().toUpperCase();
+  if (code.length < 3) return;
+  const existing = await prisma.coupon.findUnique({ where: { code } });
+  if (existing) return;
+  const percent = Math.max(0, Math.min(100, Number(settings.promoPopupPercent) || 0));
+  await createCoupon({
+    code,
+    description: "Welcome offer shown in the store popup",
+    type: "PERCENTAGE",
+    amount: percent,
+    usagePerCustomer: settings.promoPopupOffer === "first_order" ? 1 : null,
+    appliesTo: "ALL",
+    productIds: [],
+    categoryIds: [],
+    isActive: true,
+  });
+}
 
 export async function listCoupons() {
   return prisma.coupon.findMany({ orderBy: { createdAt: "desc" } });
