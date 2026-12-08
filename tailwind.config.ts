@@ -21,6 +21,10 @@ export default {
         mist: "#8a7364",
         gold: "#a87322",
         off: "#f7f1e8",
+        crimson: "#c4161c",
+        peach: "#ffc3ae",
+        salmon: "#f6c4ae",
+        lagoon: "#7ecdc6",
       },
       fontFamily: {
         serif: ["var(--font-display)", "Georgia", "serif"],

@@ -28,7 +28,6 @@ export default function Header({
   social?: { facebookUrl?: string; instagramUrl?: string; linkedinUrl?: string; whatsappNumber?: string };
 }) {
   const displayName = storeName || STORE_NAME;
-  const hasSocial = Boolean(social?.facebookUrl || social?.instagramUrl || social?.linkedinUrl || social?.whatsappNumber);
   const router = useRouter();
   const pathname = usePathname();
   const { user, setUser, logout } = useSession();
@@ -91,50 +90,42 @@ export default function Header({
   ];
 
   return (
-    <header className="sticky top-0 z-40">
-      {/* Top strip: announcement in the middle, social icons on the right from tablet up.
-          The icons live here because the menu row has no room for them beside eight links. */}
-      {announcement || hasSocial ? (
-        <div className={cn("bg-brand text-[10px] font-semibold uppercase tracking-[0.22em] text-paper/90", !announcement && "hidden md:block")}>
-          <div className="container-x py-2 text-center md:flex md:items-center md:justify-between md:gap-4 md:py-1 md:text-left lg:grid lg:grid-cols-[1fr_auto_1fr] lg:text-center">
-            <span className="hidden lg:block" />
-            <p>{announcement}</p>
-            <SocialLinks {...social} tone="light" compact className="hidden shrink-0 md:flex lg:justify-self-end" />
-          </div>
+    <header className="sticky top-0 z-40 bg-white">
+      {announcement ? (
+        <div className="bg-peach text-center text-[13px] text-[#54565a]">
+          <p className="container-x py-2">{announcement}</p>
         </div>
       ) : null}
 
-      <div className="border-b border-night/10 bg-paper/95 backdrop-blur">
-        <div className="container-x flex h-[4.5rem] items-center justify-between gap-4">
-          {/* left: mobile menu + logo */}
-          <div className="flex items-center gap-3">
-            <button className="lg:hidden" onClick={() => setDrawerOpen(true)} aria-label="Open menu">
-              <IconMenu className="h-6 w-6" />
-            </button>
-            <Link href="/" aria-label={`${displayName} home`}>
-              <BrandLogo logoUrl={logoUrl} />
-            </Link>
-          </div>
-
-          {/* center nav */}
-          {/* Eight links only fit on one line at 1280px with this gap and tracking. */}
-          <nav className="hidden items-center gap-5 lg:flex">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="nav-link tracking-[0.12em]">
+      <div className="border-b border-black/10 bg-white">
+        <div className="relative grid h-[5.25rem] grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-10">
+          <button className="text-crimson lg:hidden" onClick={() => setDrawerOpen(true)} aria-label="Open menu">
+            <IconMenu className="h-6 w-6" />
+          </button>
+          <nav className="hidden items-center gap-8 lg:flex">
+            {[
+              { href: "/shop", label: "Shop all" },
+              { href: "/about", label: "About" },
+              { href: "/buyers", label: "Bulk orders" },
+            ].map((n) => (
+              <Link key={n.href} href={n.href} className="text-[13px] font-semibold uppercase tracking-[0.14em] text-crimson hover:opacity-70">
                 {n.label}
               </Link>
             ))}
           </nav>
 
-          {/* right icons */}
-          <div className="flex items-center gap-4 sm:gap-5">
+          <Link href="/" aria-label={`${displayName} home`} className="justify-self-center">
+            <BrandLogo logoUrl={logoUrl} />
+          </Link>
+
+          <div className="flex items-center justify-end gap-4 text-crimson sm:gap-5">
             <button onClick={() => setSearchOpen((v) => !v)} aria-label="Search">
               <IconSearch className="h-5 w-5" />
             </button>
             <Link href={user ? "/account/wishlist" : "/wishlist"} className="relative" aria-label="Wishlist">
               <IconHeart className="h-5 w-5" />
               {wishlistCount > 0 && (
-                <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[9px] font-bold text-cream">
+                <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-crimson px-1 text-[9px] font-bold text-white">
                   {wishlistCount}
                 </span>
               )}
@@ -142,7 +133,7 @@ export default function Header({
             <Link href="/cart" className="relative" aria-label="Shopping cart">
               <IconBag className="h-5 w-5" />
               {cartCount > 0 && (
-                <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[9px] font-bold text-cream">
+                <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-crimson px-1 text-[9px] font-bold text-white">
                   {cartCount}
                 </span>
               )}
@@ -221,7 +212,7 @@ export default function Header({
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-brand/40" onClick={() => setDrawerOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-[85%] max-w-sm overflow-y-auto bg-paper p-6 shadow-2xl">
+          <div className="absolute inset-y-0 left-0 w-[85%] max-w-sm overflow-y-auto bg-white p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <BrandLogo logoUrl={logoUrl} />
               <button onClick={() => setDrawerOpen(false)} aria-label="Close menu"><IconX className="h-6 w-6" /></button>
@@ -232,7 +223,7 @@ export default function Header({
             </form>
             <nav className="space-y-4">
               {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="block text-sm font-semibold uppercase tracking-[0.18em]">
+                <Link key={n.href} href={n.href} className="block text-lg text-crimson">
                   {n.label}
                 </Link>
               ))}
@@ -256,11 +247,11 @@ export default function Header({
             <div className="mt-8 border-t border-line pt-6">
               {user ? (
                 <>
-                  <Link href="/account" className="block text-sm font-semibold uppercase tracking-[0.14em]">My Account</Link>
+                  <Link href="/account" className="block text-lg text-crimson">My Account</Link>
                   {user.role !== "customer" && (
-                    <Link href="/admin" className="mt-3 block text-sm font-semibold uppercase tracking-[0.14em] text-claydark">Admin Panel</Link>
+                    <Link href="/admin" className="mt-3 block text-lg text-crimson">Admin Panel</Link>
                   )}
-                  <button onClick={async () => { await logout(); setDrawerOpen(false); router.push("/"); }} className="mt-3 text-sm font-semibold uppercase tracking-[0.14em] text-rose-700">
+                  <button onClick={async () => { await logout(); setDrawerOpen(false); router.push("/"); }} className="mt-3 text-lg text-crimson">
                     Logout
                   </button>
                 </>
@@ -277,7 +268,7 @@ export default function Header({
 
 function MenuLink({ href, label, accent }: { href: string; label: string; accent?: boolean }) {
   return (
-    <Link href={href} className={cn("block px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] hover:bg-sand", accent && "text-claydark")}>
+    <Link href={href} className={cn("block rounded-lg px-3 py-2 text-[15px] text-crimson hover:bg-peach/40", accent && "font-semibold")}>
       {label}
     </Link>
   );

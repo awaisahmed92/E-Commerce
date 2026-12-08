@@ -14,12 +14,14 @@
     "seed": "tsx prisma/seed-dates.ts"
   },
   "dependencies": {
-    "@prisma/client": "5.18.0",
+    "@prisma/adapter-pg": "6.19.3",
+    "@prisma/client": "6.19.3",
     "bcryptjs": "2.4.3",
     "ioredis": "^6.0.0",
     "jose": "5.6.3",
     "meilisearch": "^0.60.0",
     "next": "^16.3.4",
+    "pg": "8.16.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "sharp": "^0.35.5",
@@ -33,7 +35,7 @@
     "@types/react-dom": "^19.2.7",
     "autoprefixer": "10.4.19",
     "postcss": "^8.5.28",
-    "prisma": "5.18.0",
+    "prisma": "6.19.3",
     "tailwindcss": "3.4.7",
     "tsx": "^4.23.12",
     "typescript": "5.5.4"

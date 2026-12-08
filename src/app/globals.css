@@ -69,6 +69,45 @@
   }
 }
 
+/* Storefront look aligned with a light Prestige-style grocery shop. Admin stays on the base styles. */
+.storefront {
+  background: #fff;
+  color: #53555a;
+  font-family: var(--font-display), Georgia, serif;
+}
+.storefront .btn {
+  border-radius: 999px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+  font-size: 15px;
+}
+.storefront .btn-sm { font-size: 13px; }
+.storefront .btn-primary {
+  background-color: #c4161c;
+  color: #fff;
+}
+.storefront .btn-primary:hover { background-color: #9d1016; }
+.storefront .btn-outline {
+  border-color: #c4161c;
+  color: #c4161c;
+  background: transparent;
+}
+.storefront .btn-outline:hover {
+  background-color: #c4161c;
+  color: #fff;
+}
+.storefront .input,
+.storefront .select,
+.storefront .textarea {
+  border-radius: 12px;
+  border-color: #e6e6e6;
+}
+.storefront .badge { border-radius: 999px; letter-spacing: 0.04em; }
+.storefront .badge-sale,
+.storefront .badge-flash { background-color: #c4161c; color: #fff; }
+.storefront .badge-new { background-color: #53555a; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;

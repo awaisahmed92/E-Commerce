@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Spinner } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
-export default function NewsletterForm({ dark = false }: { dark?: boolean }) {
+export default function NewsletterForm({ dark = false, variant = "default" }: { dark?: boolean; variant?: "default" | "footer" | "band" }) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<{ loading: boolean; message?: string; error?: string }>({ loading: false });
 
@@ -28,26 +28,31 @@ export default function NewsletterForm({ dark = false }: { dark?: boolean }) {
 
   return (
     <div>
-      <form onSubmit={submit} className="flex">
+      <form onSubmit={submit} className={cn("flex", variant !== "default" && "items-center gap-3")}>
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email address"
+          placeholder="Enter your email"
           className={cn(
             "w-full px-3.5 py-2.5 text-sm focus:outline-none",
-            dark ? "border border-cream/20 bg-transparent text-cream placeholder:text-cream/40" : "input"
+            variant === "footer" && "rounded-md border border-[#d7d7d7] bg-white text-[#53555a]",
+            variant === "band" && "max-w-xs rounded-md border-0 bg-white text-[#53555a]",
+            variant === "default" && (dark ? "border border-cream/20 bg-transparent text-cream placeholder:text-cream/40" : "input")
           )}
         />
         <button
           disabled={state.loading}
           className={cn(
-            "whitespace-nowrap px-4 text-[11px] font-bold uppercase tracking-[0.18em] transition-colors disabled:opacity-60",
-            dark ? "bg-cream text-ink hover:bg-sand" : "bg-brand text-cream hover:bg-branddark"
+            "whitespace-nowrap transition-colors disabled:opacity-60",
+            variant === "footer" && "rounded-full bg-[#4a4a4a] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#333]",
+            variant === "band" && "rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-[#2f3135] hover:bg-white/90",
+            variant === "default" && "px-4 text-[11px] font-bold uppercase tracking-[0.18em]",
+            variant === "default" && (dark ? "bg-cream text-ink hover:bg-sand" : "bg-brand text-cream hover:bg-branddark")
           )}
         >
-          {state.loading ? <Spinner /> : "Subscribe"}
+          {state.loading ? <Spinner /> : variant === "default" ? "Subscribe" : "subscribe"}
         </button>
       </form>
       {state.message && <p className={cn("mt-2 text-xs", dark ? "text-emerald-300" : "text-emerald-700")}>{state.message}</p>}

@@ -70,7 +70,7 @@ export default function HeroSlider({ slides, copy }: { slides: HeroSlide[]; copy
           </picture>
         ))
       )}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent" />
       <div className="container-x relative flex min-h-[560px] items-center sm:min-h-[680px]">
         <div className="max-w-2xl py-20">
           {eyebrow ? <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-white/75">{eyebrow}</p> : null}
@@ -88,7 +88,7 @@ export default function HeroSlider({ slides, copy }: { slides: HeroSlide[]; copy
           ) : null}
           {subtitle ? <p className="mt-6 max-w-lg text-base leading-7 text-white/80">{subtitle}</p> : null}
           <div className="mt-9 flex flex-wrap gap-3">
-            {buttonText ? <Link href={buttonLink || "/shop"} className="btn bg-amber text-white hover:bg-clay">{buttonText}</Link> : null}
+            {buttonText ? <Link href={buttonLink || "/shop"} className="btn-primary">{buttonText}</Link> : null}
             {copy.button2Text ? (
               <Link href={copy.button2Link || EXPORT_QUOTE_HREF} className="btn border border-white/60 text-white hover:bg-white hover:text-night">
                 {copy.button2Text}

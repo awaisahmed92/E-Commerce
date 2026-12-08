@@ -51,7 +51,7 @@ export default function PurchasePanel({ product, promos }: { product: any; promo
   return (
     <div className="mt-6">
       <div className="flex items-baseline gap-3">
-        <span className="text-2xl font-semibold">{formatMoney(price.final)}</span>
+        <span className="font-display text-3xl font-normal text-[#5a5d62]">{formatMoney(price.final)}</span>
         {price.final < price.base && (
           <>
             <span className="text-base text-ink/40 line-through">{formatMoney(price.base)}</span>
@@ -74,8 +74,8 @@ export default function PurchasePanel({ product, promos }: { product: any; promo
                   key={s}
                   onClick={() => setSize(s)}
                   className={cn(
-                    "min-w-11 border px-3.5 py-2.5 text-sm font-semibold transition-colors",
-                    size === s ? "border-brand bg-brand text-cream" : anyStock ? "border-line bg-white hover:border-ink" : "border-line bg-white text-ink/30 line-through"
+                    "min-w-11 rounded-full border px-3.5 py-2.5 text-sm font-semibold transition-colors",
+                    size === s ? "border-crimson bg-crimson text-white" : anyStock ? "border-line bg-white hover:border-crimson" : "border-line bg-white text-ink/30 line-through"
                   )}
                 >
                   {s}
@@ -95,8 +95,8 @@ export default function PurchasePanel({ product, promos }: { product: any; promo
                 key={c}
                 onClick={() => setColor(c)}
                 className={cn(
-                  "border px-3.5 py-2.5 text-sm font-semibold transition-colors",
-                  color === c ? "border-brand bg-brand text-cream" : "border-line bg-white hover:border-ink"
+                  "rounded-full border px-3.5 py-2.5 text-sm font-semibold transition-colors",
+                  color === c ? "border-crimson bg-crimson text-white" : "border-line bg-white hover:border-crimson"
                 )}
               >
                 {c}

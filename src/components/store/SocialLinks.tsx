@@ -49,6 +49,7 @@ export function SocialLinks({
   whatsappNumber,
   tone = "dark",
   compact = false,
+  plain = false,
   className = "",
 }: {
   facebookUrl?: string;
@@ -59,6 +60,8 @@ export function SocialLinks({
   tone?: "light" | "dark";
   /** Smaller circles for the announcement strip above the header. */
   compact?: boolean;
+  /** Small dark glyphs, like the reference footer. */
+  plain?: boolean;
   className?: string;
 }) {
   void tone;
@@ -71,10 +74,10 @@ export function SocialLinks({
 
   if (!links.length) return null;
 
-  const size = compact ? "h-7 w-7" : "h-9 w-9";
+  const size = plain ? "h-8 w-8" : compact ? "h-7 w-7" : "h-9 w-9";
 
   return (
-    <div className={`flex items-center ${compact ? "gap-1.5" : "flex-wrap gap-2.5"} ${className}`}>
+    <div className={`flex items-center ${plain ? "gap-1" : compact ? "gap-1.5" : "flex-wrap gap-2.5"} ${className}`}>
       {links.map((link) => (
         <a
           key={link.label}
@@ -83,7 +86,11 @@ export function SocialLinks({
           rel="noopener noreferrer"
           aria-label={link.label}
           title={link.label}
-          className={`grid ${size} place-items-center rounded-full text-white shadow-sm transition-transform hover:scale-105 ${BRAND[link.label]}`}
+          className={
+            plain
+              ? `grid ${size} place-items-center text-[#3a3a3a] transition-colors hover:text-crimson`
+              : `grid ${size} place-items-center rounded-full text-white shadow-sm transition-transform hover:scale-105 ${BRAND[link.label]}`
+          }
         >
           {link.icon}
         </a>

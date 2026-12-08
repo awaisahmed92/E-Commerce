@@ -1,3 +1,4 @@
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, Prisma } from "@prisma/client";
 
 // Money columns are `Decimal` in Postgres (see prisma/schema.prisma) for exact precision, but the
@@ -66,6 +67,7 @@ export const prisma =
   globalForPrisma.prisma ??
   withDecimalConversion(
     new PrismaClient({
+      adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
       log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
     })
   );

@@ -15,7 +15,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
     getAllSettings(),
   ]);
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="storefront flex min-h-screen flex-col bg-white">
       <Suspense fallback={null}><NavigationLoader logoUrl={settings.logoUrl} /></Suspense>
       <Header
         categories={categories.map((c) => ({

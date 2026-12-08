@@ -62,9 +62,8 @@ export default async function ProductPage(props: { params: Promise<{ slug: strin
   };
 
   return (
-    <div className="container-x py-8">
-      {/* breadcrumbs */}
-      <nav className="mb-6 flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-ink/50">
+    <div className="container-x py-8 sm:py-12">
+      <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[#53555a]">
         <Link href="/" className="hover:text-ink">Home</Link> /
         <Link href={`/shop?category=${product.category.parent?.slug ?? product.category.slug}`} className="hover:text-ink">
           {product.category.parent?.name ?? product.category.name}
@@ -90,15 +89,14 @@ export default async function ProductPage(props: { params: Promise<{ slug: strin
         />
 
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-ink/40">{product.brand}</p>
-          <h1 className="mt-2 font-serif text-4xl font-medium leading-tight">{product.name}</h1>
+          <h1 className="font-display text-4xl font-normal leading-tight text-[#5a5d62] sm:text-5xl">{product.name}</h1>
           {product.rating != null && (
-            <div className="mt-2 flex items-center gap-2 text-sm text-ink/60">
-              <Stars value={product.rating} />
-              <span>{product.rating.toFixed(1)} · {product.reviewCount} review{product.reviewCount === 1 ? "" : "s"}</span>
+            <div className="mt-3 flex items-center gap-2 text-sm text-[#5a5d62]">
+              <Stars value={product.rating} className="!text-[#e23b78]" />
+              <a href="#reviews" className="underline underline-offset-2">{product.reviewCount} review{product.reviewCount === 1 ? "" : "s"}</a>
             </div>
           )}
-          {product.shortDescription && <p className="mt-4 text-[15px] leading-relaxed text-ink/70">{product.shortDescription}</p>}
+          {product.shortDescription && <p className="mt-5 text-[15px] leading-7 text-[#5a5d62]">{product.shortDescription}</p>}
 
           <PurchasePanel product={JSON.parse(JSON.stringify(product))} promos={JSON.parse(JSON.stringify(promos))} />
         </div>
@@ -120,7 +118,7 @@ export default async function ProductPage(props: { params: Promise<{ slug: strin
           )}
         </div>
         <div>
-          <h2 className="font-serif text-2xl font-medium">Reviews {product.reviewCount > 0 && `(${product.reviewCount})`}</h2>
+          <h2 id="reviews" className="font-display text-2xl font-normal text-[#5a5d62]">Reviews {product.reviewCount > 0 && `(${product.reviewCount})`}</h2>
           <div className="mt-4 space-y-4">
             {product.reviews.length === 0 && <p className="text-sm text-ink/50">No reviews yet — be the first to share your experience.</p>}
             {product.reviews.map((r: any) => (

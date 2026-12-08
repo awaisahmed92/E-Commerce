@@ -10,9 +10,9 @@ export function Spinner({ className }: { className?: string }) {
   );
 }
 
-export function Stars({ value, size = "h-3.5 w-3.5" }: { value: number; size?: string }) {
+export function Stars({ value, size = "h-3.5 w-3.5", className = "" }: { value: number; size?: string; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-0.5 text-gold">
+    <span className={`inline-flex items-center gap-0.5 text-gold ${className}`}>
       {[1, 2, 3, 4, 5].map((i) => (
         <svg key={i} className={size} viewBox="0 0 24 24" fill={i <= Math.round(value) ? "currentColor" : "none"} stroke="currentColor" strokeWidth={1.4}>
           <path strokeLinejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />

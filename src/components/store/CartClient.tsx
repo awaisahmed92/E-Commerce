@@ -74,8 +74,8 @@ export default function CartClient() {
   if (!summary || summary.items.length === 0)
     return (
       <EmptyState
-        title="Your bag is empty"
-        hint="Beautiful things await in the collection."
+        title="Your cart is empty"
+        hint="Shop dates packed in Khairpur."
         action={<Link href="/shop" className="btn-primary">Continue Shopping</Link>}
       />
     );
@@ -95,7 +95,7 @@ export default function CartClient() {
         {summary.items.map((line) => (
           <div key={line.id} className="grid grid-cols-[88px_1fr] gap-4 border-b border-line py-5 sm:grid-cols-[1fr_120px_120px_40px] sm:items-center">
             <div className="flex gap-4 sm:contents">
-              <Link href={`/product/${line.slug}`} className="block aspect-[4/5] w-[88px] shrink-0 overflow-hidden bg-sand">
+              <Link href={`/product/${line.slug}`} className="block aspect-square w-[88px] shrink-0 overflow-hidden rounded-xl bg-[#f6f6f6]">
                 {line.image && <img src={line.image} alt={line.name} className="h-full w-full object-cover" />}
               </Link>
               <div className="sm:hidden">
@@ -137,8 +137,8 @@ export default function CartClient() {
       </div>
 
       {/* summary */}
-      <aside className="h-fit border border-line bg-white p-6 lg:sticky lg:top-32">
-        <h2 className="font-serif text-xl font-medium">Order Summary</h2>
+      <aside className="h-fit rounded-3xl border border-black/10 bg-[#fafafa] p-6 lg:sticky lg:top-36">
+        <h2 className="font-display text-2xl text-[#2f3135]">Order summary</h2>
 
         {/* free shipping progress */}
         <div className="mt-4">
@@ -149,8 +149,8 @@ export default function CartClient() {
               <>Add <span className="font-semibold">{formatMoney(threshold - afterCoupon)}</span> more for free shipping</>
             )}
           </p>
-          <div className="mt-2 h-1.5 w-full bg-sand">
-            <div className="h-full bg-claydark transition-all" style={{ width: `${progress}%` }} />
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white">
+            <div className="h-full bg-crimson transition-all" style={{ width: `${progress}%` }} />
           </div>
         </div>
 

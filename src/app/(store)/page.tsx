@@ -58,103 +58,92 @@ export default async function HomePage() {
     <div className="fade-in">
       <HeroSlider slides={slides} copy={copy} />
 
-      <section className="container-x py-10 sm:py-14" aria-label="Where would you like to buy">
-        <div className="grid gap-4 md:grid-cols-2">
-          <article className="flex flex-col border border-night/10 bg-white p-8 sm:p-10">
-            <h2 className="font-display text-3xl sm:text-4xl">Pakistan – Online Store</h2>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-night/60">Retail Orders | Local Delivery</p>
+      <section className="container-x py-12 sm:py-16" aria-label="Where would you like to buy">
+        <div className="grid gap-5 md:grid-cols-2">
+          <article className="flex flex-col rounded-3xl border border-black/10 bg-white p-8 sm:p-10">
+            <h2 className="font-display text-3xl sm:text-4xl text-[#2f3135]">Pakistan – Online Store</h2>
+            <p className="mt-3 text-base text-[#53555a]">Retail Orders | Local Delivery</p>
             <Link href="/shop" className="btn-primary mt-8 w-fit">Shop Now</Link>
           </article>
-          <article className="flex flex-col bg-brand p-8 text-paper sm:p-10">
+          <article className="flex flex-col rounded-3xl bg-peach p-8 sm:p-10 text-[#2f3135]">
             <h2 className="font-display text-3xl sm:text-4xl">International – B2B Export</h2>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-paper/65">Wholesale Supply | Bulk Orders</p>
-            <Link href={EXPORT_QUOTE_HREF} className="btn mt-8 w-fit bg-amber text-white hover:bg-clay">Request a Wholesale Quote</Link>
+            <p className="mt-3 text-base">Wholesale Supply | Bulk Orders</p>
+            <Link href={EXPORT_QUOTE_HREF} className="btn-primary mt-8 w-fit">Request a Wholesale Quote</Link>
           </article>
         </div>
       </section>
 
-      <section className="border-b border-night/10 bg-off">
+      <section className="border-y border-black/5">
         <ul className="container-x grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
           {benefits.map((benefit) => (
-            <li key={benefit} className="text-center text-sm font-medium text-night/75">{benefit}</li>
+            <li key={benefit} className="text-center text-base">{benefit}</li>
           ))}
         </ul>
       </section>
 
-      <section className="container-x py-16 sm:py-24">
-        <div className="mb-9 flex items-end justify-between gap-6">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-leaf">The fruit</p>
-            <h2 className="mt-2 font-display text-4xl sm:text-5xl">Shop by variety</h2>
-          </div>
-          <Link href="/varieties" className="hidden border-b border-night/30 pb-1 text-sm sm:block">Explore the atlas</Link>
+      <section className="container-x py-16 sm:py-20">
+        <div className="mb-8 flex items-end justify-between gap-6">
+          <h2 className="font-display text-4xl text-[#2f3135] sm:text-5xl">Shop by variety</h2>
+          <Link href="/varieties" className="hidden text-crimson sm:block">Explore the atlas</Link>
         </div>
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-5 lg:grid-cols-5">
           {varieties.map((variety) => (
             <Link key={variety.slug} href={`/shop?q=${encodeURIComponent(variety.name)}`} className="group">
-              <div className="aspect-[4/5] overflow-hidden bg-sand">
+              <div className="aspect-square overflow-hidden rounded-2xl bg-[#f6f6f6]">
                 <img src={variety.image} alt={`${variety.name} dates`} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
               </div>
-              <p className="mt-3 font-display text-xl">{variety.name}</p>
-              <p className="mt-1 text-xs text-mist">{variety.origin}</p>
+              <p className="mt-3 font-display text-xl text-[#2f3135]">{variety.name}</p>
+              <p className="mt-1 text-sm text-[#53555a]">{variety.origin}</p>
             </Link>
           ))}
         </div>
       </section>
 
       {allProducts.items.length > 0 && (
-        <section className="bg-white py-16 sm:py-24">
+        <section className="bg-[#fafafa] py-16 sm:py-20">
           <div className="container-x">
-            <div className="mb-9 flex items-end justify-between">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-leaf">Packed for your table</p>
-                <h2 className="mt-2 font-display text-4xl sm:text-5xl">Our dates</h2>
-              </div>
-              <Link href="/shop" className="border-b border-night/30 pb-1 text-sm">Shop all</Link>
-            </div>
+            <h2 className="mb-10 text-center font-display text-3xl text-crimson sm:text-4xl">our dates</h2>
             <ProductGrid products={allProducts.items} />
           </div>
         </section>
       )}
 
-      <section className="container-x py-16 sm:py-24">
-        <div className="grid overflow-hidden bg-sand lg:grid-cols-2">
-          <div className="min-h-[360px]">
+      <section className="container-x py-16 sm:py-20">
+        <div className="grid overflow-hidden rounded-3xl bg-[#f6f6f6] lg:grid-cols-2">
+          <div className="min-h-[320px]">
             <img src="/images/gift-still.jpg" alt="A gift box of Aseel dates" className="h-full w-full object-cover" />
           </div>
           <div className="flex flex-col justify-center p-8 sm:p-14">
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-clay">Dates for gifting</p>
-            <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Aseel, packed for the table.</h2>
-            <p className="mt-5 max-w-md leading-7 text-night/70">A thoughtful gift from Sindh, prepared in premium packs without hiding the variety or grade.</p>
+            <h2 className="font-display text-4xl leading-tight text-[#2f3135] sm:text-5xl">Aseel, packed for the table.</h2>
+            <p className="mt-5 max-w-md text-base leading-7">A thoughtful gift from Sindh, prepared in premium packs without hiding the variety or grade.</p>
             <Link href="/shop?category=gift-boxes" className="btn-primary mt-7 w-fit">View gift packs</Link>
           </div>
         </div>
       </section>
 
       {bestSellers.items.length > 0 && (
-        <section className="container-x pb-16 sm:pb-24">
-          <h2 className="mb-8 font-display text-4xl">Most ordered</h2>
+        <section className="container-x pb-16 sm:pb-20">
+          <h2 className="mb-8 font-display text-4xl text-[#2f3135]">Most ordered</h2>
           <ProductGrid products={bestSellers.items} />
         </section>
       )}
 
-      <section className="bg-leaf py-16 text-white">
+      <section className="bg-peach py-16 text-[#2f3135]">
         <div className="container-x grid items-center gap-8 md:grid-cols-2">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/65">Importers · retailers · factories</p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">Buying by the carton?</h2>
-            <p className="mt-4 max-w-lg text-white/75">Ask for a sample, a grade, or a private-label quote from a lot we can actually ship.</p>
+            <h2 className="font-display text-4xl sm:text-5xl">Buying by the carton?</h2>
+            <p className="mt-4 max-w-lg text-base">Ask for a sample, a grade, or a private-label quote from a lot we can actually ship.</p>
           </div>
           <div className="md:text-right">
-            <Link href="/buyers" className="btn bg-white text-leaf hover:bg-paper">Open the wholesale desk</Link>
+            <Link href="/buyers" className="btn-primary">Open the wholesale desk</Link>
           </div>
         </div>
       </section>
 
-      <section className="container-x py-16 text-center sm:py-20">
-        <h2 className="font-display text-4xl">Harvest notes and offers</h2>
-        <p className="mx-auto mt-3 max-w-md text-sm text-night/60">New packs, seasonal availability, and dates from the house.</p>
-        <div className="mx-auto mt-7 max-w-md"><NewsletterForm /></div>
+      <section className="bg-lagoon px-4 py-16 text-center text-white sm:py-20">
+        <h2 className="font-display text-5xl font-normal">join the family</h2>
+        <p className="mx-auto mt-4 max-w-md text-base text-white/90">New packs, seasonal availability, and dates from the house.</p>
+        <div className="mx-auto mt-8 flex max-w-xl justify-center"><NewsletterForm variant="band" /></div>
       </section>
     </div>
   );

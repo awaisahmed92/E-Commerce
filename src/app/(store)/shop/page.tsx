@@ -39,13 +39,13 @@ export default async function ShopPage(props: { searchParams: Promise<Record<str
   };
 
   return (
-    <div className="py-10">
+    <div className="bg-white py-10 sm:py-14">
       <div className="container-x">
-        <header className="mb-8">
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-ink/40">
+        <header className="mb-10">
+          <p className="text-sm text-[#53555a]">
             {searchParams.q ? `Search results for "${searchParams.q}"` : "Packed at the source"}
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-medium sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl text-[#2f3135] sm:text-6xl">
             {searchParams.category
               ? meta.categories.find((c) => c.slug === searchParams.category)?.name ??
                 meta.categories.flatMap((c) => c.children).find((c: any) => c.slug === searchParams.category)?.name ??
@@ -56,7 +56,7 @@ export default async function ShopPage(props: { searchParams: Promise<Record<str
                   ? "New Arrivals"
                   : "Shop Dates"}
           </h1>
-          <p className="mt-2 text-sm text-ink/50">{result.total} {result.total === 1 ? "product" : "products"}</p>
+          <p className="mt-3 text-sm">{result.total} {result.total === 1 ? "product" : "products"}</p>
         </header>
       </div>
 
@@ -81,7 +81,7 @@ export default async function ShopPage(props: { searchParams: Promise<Record<str
           </div>
           {result.items.length ? (
             <>
-              <ProductGrid products={result.items} cols={3} />
+              <ProductGrid products={result.items} />
               <Pagination page={result.page} pages={result.pages} buildHref={buildHref} />
             </>
           ) : (
