@@ -140,9 +140,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-lagoon px-4 py-16 text-center text-white sm:py-20">
+      <section className="bg-[#3c2416] px-4 py-16 text-center text-[#fff6f0] sm:py-20">
         <h2 className="font-display text-5xl font-normal">join the family</h2>
-        <p className="mx-auto mt-4 max-w-md text-base text-white/90">New packs, seasonal availability, and dates from the house.</p>
+        <p className="mx-auto mt-4 max-w-md text-base text-[#f3d7c8]">New packs, seasonal availability, and dates from the house.</p>
         <div className="mx-auto mt-8 flex max-w-xl justify-center"><NewsletterForm variant="band" /></div>
       </section>
     </div>
