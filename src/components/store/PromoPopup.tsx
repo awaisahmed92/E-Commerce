@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import type { PromoPopupConfig } from "@/lib/promo-popup";
 
-const DISMISS_KEY = "kdh-promo-popup";
+const DISMISS_KEY = "kdh-promo-badge";
 
 export default function PromoPopup({ config }: { config: PromoPopupConfig }) {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(true);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "saving" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -18,8 +19,7 @@ export default function PromoPopup({ config }: { config: PromoPopupConfig }) {
     } catch {
       /* private mode */
     }
-    const timer = window.setTimeout(() => setOpen(true), 900);
-    return () => window.clearTimeout(timer);
+    setHidden(false);
   }, [config.enabled, config.version]);
 
   useEffect(() => {
@@ -31,14 +31,17 @@ export default function PromoPopup({ config }: { config: PromoPopupConfig }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, config.version]);
 
-  const close = () => {
+  const dismiss = () => {
     try {
       localStorage.setItem(DISMISS_KEY, config.version);
     } catch {
       /* ignore */
     }
     setOpen(false);
+    setHidden(true);
   };
+
+  const close = () => setOpen(false);
 
   const signup = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -64,12 +67,37 @@ export default function PromoPopup({ config }: { config: PromoPopupConfig }) {
     }
     setStatus("done");
     setMessage(config.coupon ? `You're in. Code ${config.coupon} will be ready at checkout.` : "You're on the list.");
-    window.setTimeout(close, 1600);
+    window.setTimeout(dismiss, 1600);
   };
 
-  if (!open) return null;
+  if (!config.enabled || hidden) return null;
 
   return (
+    <>
+      {!open && (
+        <div className="fixed bottom-6 left-4 z-50 sm:left-6">
+          <button
+            type="button"
+            aria-label="Hide offer"
+            onClick={dismiss}
+            className="absolute -top-1 left-1/2 z-10 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full bg-white text-sm leading-none text-[#2a3140] shadow"
+          >
+            ×
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white text-center text-[15px] font-bold leading-tight text-[#2a3140] shadow-xl"
+          >
+            Get
+            <br />
+            {config.percent}%
+            <br />
+            Off
+          </button>
+        </div>
+      )}
+      {open && (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/55 p-4" onClick={close}>
       <div
         role="dialog"
@@ -135,5 +163,7 @@ export default function PromoPopup({ config }: { config: PromoPopupConfig }) {
         )}
       </div>
     </div>
+      )}
+    </>
   );
 }
