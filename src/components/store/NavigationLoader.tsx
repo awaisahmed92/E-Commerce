@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { BrandLogo } from "@/components/brand-logo";
 
-export default function NavigationLoader({ logoUrl }: { logoUrl?: string }) {
+export default function NavigationLoader() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
@@ -23,9 +22,6 @@ export default function NavigationLoader({ logoUrl }: { logoUrl?: string }) {
       if (url.origin !== window.location.origin || url.href === window.location.href || url.hash) return;
       setLoading(true);
     };
-    // Back/forward restores a page that is already open. Treating that as a
-    // new visit leaves this overlay up, because the route often does not
-    // change again after the browser has moved.
     const onPopState = () => setLoading(false);
     const onPageShow = (event: PageTransitionEvent) => {
       if (event.persisted) setLoading(false);
@@ -43,14 +39,8 @@ export default function NavigationLoader({ logoUrl }: { logoUrl?: string }) {
   if (!loading) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] grid place-items-center bg-paper/92 backdrop-blur-sm" role="status" aria-live="polite">
-      <div className="flex flex-col items-center">
-        <span className="loader-pulse"><BrandLogo compact logoUrl={logoUrl} /></span>
-        <span className="mt-5 font-mono text-[10px] uppercase tracking-[0.28em] text-mist">Opening the house</span>
-        <span className="mt-4 h-px w-32 overflow-hidden bg-line">
-          <span className="loader-line block h-full w-1/2 bg-leaf" />
-        </span>
-      </div>
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-1 overflow-hidden bg-[#ffd8c5]" role="status" aria-label="Loading">
+      <span className="loader-line block h-full w-1/3 bg-crimson" />
     </div>
   );
 }

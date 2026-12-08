@@ -20,7 +20,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   await ensurePopupCoupon(settings).catch(() => undefined);
   return (
     <div className="storefront flex min-h-screen flex-col bg-white">
-      <Suspense fallback={null}><NavigationLoader logoUrl={settings.logoUrl} /></Suspense>
+      <Suspense fallback={null}><NavigationLoader /></Suspense>
       <Header
         categories={categories.map((c) => ({
           id: c.id,

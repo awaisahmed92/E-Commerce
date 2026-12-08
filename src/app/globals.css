@@ -57,12 +57,7 @@
   .paper-rule {
     background-image: repeating-linear-gradient(to bottom, transparent, transparent 31px, rgba(60, 36, 22, 0.06) 32px);
   }
-  .loader-pulse { animation: loaderPulse 1.2s ease-in-out infinite; }
   .loader-line { animation: loaderLine 1s ease-in-out infinite; }
-  @keyframes loaderPulse {
-    0%, 100% { transform: translateY(0) scale(1); opacity: .72; }
-    50% { transform: translateY(-4px) scale(1.04); opacity: 1; }
-  }
   @keyframes loaderLine {
     from { transform: translateX(-110%); }
     to { transform: translateX(210%); }
